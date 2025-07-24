@@ -1,8 +1,9 @@
 [ui]
 default-command = "log"
 editor = "nvim"
-diff.format = "git"
+ui.diff-formatter = "git"
 pager = ["delta", "--diff-so-fancy"]
+diff-editor = ":builtin"
 
 [merge-tools.diffconflicts]
 program = "nvim"
@@ -16,7 +17,6 @@ edit-args = ["$left", "$right"]
 [aliases]
 adv = ["bookmark", "move", "--to", "@-"]
 auto = ["utils", ""]
-roll = ["bookmark", "move", "--to", "@-"]
 blame = ["file", "annotate"]
 bm = ["bookmark"]
 bmm = ["bookmark", "move", "master", "--to"]
@@ -24,27 +24,27 @@ fs = ["file"]
 l = ["log", "-r", "@ | ancestors(remote_bookmarks().., 2) | trunk()"]
 la = ["log", "-r", "all()"]
 ld = ["log", "-r", "::@ & ~remote_bookmarks()"]
-lp = [
-    "log",
-    "-r",
-    "remote_bookmarks() & (mine() | committer())",
-]
+lp = ["log", "-r", "remote_bookmarks() & (mine() | committer())"]
 lr = ["log", "-r", "remote_bookmarks()"]
 lrm = ["log", "-r", "bookmarks() & ~(main | remote_bookmarks())"]
 lrr = ["log", "-r", "mine() & bookmarks() & ~remote_bookmarks()"]
-pu = ["git", "push"]
-push = ["git", "push"]
+pu = ["git", "push", "--allow-new"]
 pull = ["git", "pull"]
+push = ["git", "push", "--allow-new"]
+roll = ["bookmark", "move", "--to", "@-"]
 sq = ["squash"]
 sw = ["edit"]
 up = ["git", "fetch"]
+fo = ["bookmark", "move", "master", "--to", "master@origin"] # fix origin
+nm = ["new", "-d", "master"] # new master
+ns = ["new", "-d", "stash"] # new stash
 
 [core]
 fsmonitor = "watchman"
-watchman.register_snapshot_trigger = true
+watchman.register-snapshot-trigger = true
 
 [signing]
-sign-all = true
+behavior = "own"
 backend = "ssh"
 key = ""
 
@@ -76,5 +76,5 @@ concat(
 '''
 
 [user]
-name = ""
-email = ""
+name = "Ben McDonald"
+email = "ben.mcdonald@2simple.com"
