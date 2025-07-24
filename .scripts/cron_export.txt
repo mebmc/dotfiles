@@ -1,0 +1,2 @@
+0 9 * * * $HOME/,cron_export >> $HOME/temp/cron.log 2>&1
+0 9 * * * $HOME/,sql_clean >> $HOME/temp/cron.log 2>&1

@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+# --- Configuration ---
+DUMP_DIR="$HOME/temp/sql"
+DAYS_TO_KEEP=7
+
+# --- Script ---
+if [ ! -d "$DUMP_DIR" ]; then
+    echo "Error: Directory not found: $DUMP_DIR"
+    exit 1
+fi
+
+echo "Searching for SQL dumps (*.sql) in '$DUMP_DIR' older than $DAYS_TO_KEEP days..."
+echo "---"
+
+# The -print0 and read -d '' combo handles filenames with spaces.
+mapfile -d '' files_to_delete < <(find "$DUMP_DIR" -type f -name "*.sql" -mtime +"$DAYS_TO_KEEP" -print0)
+
+if [ ${#files_to_delete[@]} -eq 0 ]; then
+    echo "No SQL dumps older than $DAYS_TO_KEEP days found."
+    exit 0
+fi
+
+echo "The following files will be deleted:"
+printf "%s\n" "${files_to_delete[@]}"
+echo "---"
+
+read -p "Are you sure you want to delete these ${#files_to_delete[@]} files? [y/N] " -n 1 -r
+echo
+
+if [[ $REPLY =~ ^[Yy]$ ]]; then
+    echo "Deleting files..."
+    find "$DUMP_DIR" -type f -name "*.sql" -mtime +"$DAYS_TO_KEEP" -delete
+    echo "Cleanup complete."
+else
+    echo "Operation cancelled by user."
+fi

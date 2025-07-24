@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+echo "Importing crontab backup from $HOME/.scripts/cron_export.txt"
+echo "This will overwrite your current crontab."
+echo ""
+echo "New crontab contents:"
+cat "$HOME/.scripts/cron_export.txt"
+echo
+
+crontab <"$HOME/.scripts/cron_export.txt"
+echo "Crontab has been updated with the contents of cron_export.txt."

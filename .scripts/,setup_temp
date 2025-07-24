@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+if [ ! -d "$HOME/temp" ]; then
+  mkdir "$HOME/temp"
+fi
+
+if [ ! -d "$HOME/temp/ssh" ]; then
+  mkdir "$HOME/temp/ssh"
+fi
+
+if [ ! -d "$HOME/temp/sql" ]; then
+  mkdir "$HOME/temp/sql"
+fi
+
+if [ ! -L "$HOME/temp/ssh/sql" ]; then
+  ln -s "$HOME/temp/sql" "$HOME/temp/ssh/sql"
+fi

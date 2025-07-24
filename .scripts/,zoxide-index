@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+
+if ! command -v zoxide &> /dev/null; then
+    echo "zoxide not found"
+    exit 1
+fi
+
+if [[ -d $HOME/.config ]]; then
+    for i in $(find $HOME/.config -type d -maxdepth 2 -not -path '*/.config/\.*' -not -path '*/cache' -not -path '*/node_modules'); do
+        if [[ $(zoxide query "$i") != "$i" ]]; then
+            echo "Adding: $i"
+            zoxide add "$i"
+        else
+            echo "Already exists: $i"
+        fi
+    done
+fi
+
+if [[ -d "$HOME/git" ]]; then
+    for i in $(find $HOME/git -type d -maxdepth 2 -not -path '*/\.*' -not -path '*/cache' -not -path '*/node_modules'); do
+        if [[ $(zoxide query "$i") != "$i" ]]; then
+            echo "Adding: $i"
+            zoxide add "$i"
+        else
+            echo "Already exists: $i"
+        fi
+    done
+fi
+
+if [[ -d "$HOME/work" ]]; then
+    for i in $(find $HOME/work -type d -maxdepth 4 -not -path '*/\.*' -not -path '*/cache' -not -path '*/node_modules'); do
+        if [[ $(zoxide query "$i") != "$i" ]]; then
+            echo "Adding: $i"
+            zoxide add "$i"
+        else
+            echo "Already exists: $i"
+        fi
+    done
+fi
+
+if [[ -d "$HOME/temp" ]]; then
+    for i in $(find $HOME/temp -type d -maxdepth 2 -not -path '*/\.*' -not -path '*/cache' -not -path '*/node_modules'); do
+        if [[ $(zoxide query "$i") != "$i" ]]; then
+            echo "Adding: $i"
+            zoxide add "$i"
+        else
+            echo "Already exists: $i"
+        fi
+    done
+fi

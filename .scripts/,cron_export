@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+echo "Exporting current crontab to $HOME/.scripts/cron_export.txt"
+
+crontab -l > "$HOME/.scripts/cron_export.txt" 2>/dev/null
