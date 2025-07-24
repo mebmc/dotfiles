@@ -51,6 +51,7 @@ autoload -U compinit && compinit
 zinit cdreplay -q
 
 # Custom completions
+# fpath=($HOME/.docker/completions $HOME/.completions.d $fpath)
 fpath=($HOME/.completions.d $fpath)
 
 # Use vi keybindings
@@ -186,3 +187,12 @@ source ${HOME}/.zshrc_user
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 eval "$(zoxide init --cmd cd zsh)"
+export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"
+
+# pnpm
+export PNPM_HOME="/Users/bmc/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end

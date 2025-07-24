@@ -11,6 +11,7 @@ fi
 alias ca="c $HOME/.config/nvim"
 alias cv="c $HOME/.config/astronvim"
 # alias colors="~/.scripts/colors.sh"
+alias ssh=",ssh"
 
 ## Editor
 
@@ -20,15 +21,24 @@ alias e='nvim'
 alias et='nvim +":Oil"'
 alias es='nvim +":SessionManager load_current_dir_session"'
 
-function f () {
+function erg () {
   if [[ -z $1 ]]; then
-    nvim +":Oil"
+    echo "No search term provided"
   else
-    nvim +":Oil $1"
+    nvim $(rg "$1" -l | head -n100)
   fi
 }
 
-alias ve='neovide'
+alias f="yazi"
+# function f () {
+#   if [[ -z $1 ]]; then
+#     nvim +":Oil"
+#   else
+#     nvim +":Oil $1"
+#   fi
+# }
+
+alias nv='neovide'
 alias hex="hexyl"
 
 alias astro="NVIM_APPNAME=nvim-astro nvim"
@@ -65,6 +75,21 @@ function eg() {
 function ef() {
   fd -H --exclude=".git/" | fzf --query="$*" --prompt='   Edit File  ' --height=50 --layout=reverse --border --exit-0 --preview="head -n100 {}" | xargs nvim
 }
+
+function notes() {
+  if [[ -z $1 ]]; then
+    nvim "$HOME/git/notes/"
+  else
+    NOTENAME="$HOME/git/notes/${1}.md"
+    NOTEDIR=$(dirname $NOTENAME)
+    if [[ ! -d $NOTEDIR ]]; then
+      mkdir -p $NOTEDIR
+    fi
+    nvim "$NOTENAME"
+  fi
+}
+
+alias n="notes"
 
 ## Lights
 
@@ -114,16 +139,21 @@ alias zt="zellij action new-tab"
 ## DevOps
 
 alias a="ansible"
-alias v="ansible-vault edit"
+alias v="ansible-vault"
+alias ve="ansible-vault edit"
+alias vc="ansible-vault view"
 alias ap="ansible-playbook"
 alias ansible-vault="ANSIBLE_VERBOSITY=0 ansible-vault"
 alias aw="aws"
-alias j="~/.scripts/jj"
-alias jj="~/.scripts/jj"
+alias j="jj"
+# alias jj="~/.scripts/jj"
 alias tf="terraform"
 alias wtf="wrapped-terraform"
 alias tg="terragrunt"
 alias gl="glab"
+
+alias bake="docker buildx bake"
+alias dive="docker run -ti --rm -v $HOME/.config/dive/:/root/.config/dive/  -v /var/run/docker.sock:/var/run/docker.sock docker.io/wagoodman/dive"
 
 # alias ssh="ssh"
 alias ssm="aws ssm start-session --target"
@@ -289,6 +319,7 @@ function fill () {
 function lines() {
   for i in $(seq 0 150); do echo; done
 }
+
 
 # Disable alacritty dock bouncing https://github.com/alacritty/alacritty/issues/2950
 printf "\e[?1042l"

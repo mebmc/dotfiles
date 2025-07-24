@@ -53,7 +53,7 @@ export ANSIBLE_VAULT_PASSWORD_FILE="$HOME/.private/ansible_vault/default"
 
 # Version Control
 
-export JJ_CONFIG="$HOME/.config/jj/config.toml"
+export JJ_CONFIG="$HOME/.config/jj/conf.d/"
 
 # Docker
 
