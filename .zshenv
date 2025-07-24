@@ -27,6 +27,7 @@ export EDITOR="nvim"
 # export PAGER="bat --style=plain"
 
 export ZK_NOTEBOOK_DIR="$HOME/git/notes"
+export YAMLLINT_CONFIG_FILE="$HOME/.config/yamllint/config"
 
 # Secrets
 
