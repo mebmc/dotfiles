@@ -17,10 +17,10 @@ local appTargets = {
     ["Microsoft Outlook"] = 6,
     ["Unity Hub"] = 7,
     ["Spotify"] = 8,
+    ["Brave Browser"] = 9,
     ["Zen Browser"] = 9,
     ["Discord"] = 10,
     ["Telegram"] = 10,
-    ["Brave"] = 11
 }
 
 -- local function moveAppToSpace(appName, spaceNumber)
