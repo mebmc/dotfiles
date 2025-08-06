@@ -1,0 +1,78 @@
+#!/bin/bash
+#
+# ssh-tmux-title - Wrapper for ssh to change tmux window title during session.
+#
+
+# --- Configuration ---
+# Set the emoji you want to use for the SSH session title
+SSH_EMOJI="🚨"
+
+# --- Script Logic ---
+
+# Function to restore the original tmux window title
+restore_title() {
+  # Check if we are in tmux and have an original title saved
+  if [[ -n "$TMUX" && -n "$original_tmux_title" ]]; then
+    # Restore the original window name
+    tmux rename-window "$original_tmux_title"
+    # Clear the saved title variable
+    unset original_tmux_title
+  fi
+}
+
+# Check if the TMUX environment variable is set, indicating we are inside a tmux session
+if [[ -n "$TMUX" ]]; then
+  # Save the original window title
+  # Use `tmux display-message -p '#W'` to get the current window name
+  original_tmux_title=$(tmux display-message -p '#W')
+
+  # --- Determine the destination for the title ---
+  # This attempts to find the hostname or user@hostname argument.
+  # It assumes the destination is the last argument that doesn't start with '-'.
+  # This might not be perfect for all edge cases (e.g., `ssh host command_to_run`).
+  destination=""
+  # Iterate arguments in reverse
+  for ((i = $#; i > 0; i--)); do
+    arg="${!i}" # Get the i-th argument
+    # Check if the argument starts with '-'
+    if [[ ! "$arg" =~ ^- ]]; then
+      destination="$arg"
+      break # Found the likely destination, stop searching
+    fi
+  done
+
+  # If no non-option argument found, use the last argument as a fallback
+  if [[ -z "$destination" ]]; then
+    destination="${@: -1}"
+  fi
+
+  # Construct the new title
+  new_title="${SSH_EMOJI}${destination}"
+
+  # Set up a trap: If the script exits (EXIT), is interrupted (INT),
+  # or terminated (TERM), call the restore_title function.
+  trap restore_title EXIT INT TERM
+
+  # Rename the tmux window
+  tmux rename-window "$new_title"
+
+  # Execute the actual ssh command with all the arguments passed to the script
+  command ssh "$@"
+
+  # Store the exit status of the ssh command
+  ssh_exit_status=$?
+
+  # Explicitly restore the title (the trap should cover this, but this adds safety)
+  restore_title
+
+  # Clear the trap explicitly now that we are done
+  trap - EXIT INT TERM
+
+  # Exit the script with the exit status of the ssh command
+  exit $ssh_exit_status
+
+else
+  # Not running inside tmux, so just execute ssh directly
+  command ssh "$@"
+  exit $? # Exit with the ssh command's exit status
+fi

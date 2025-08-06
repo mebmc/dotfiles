@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+
+TARGET_APP="Tunnelblick"
+SWITCH_TO_APP="Ghostty"
+POLL_INTERVAL=2
+
+app_has_window() {
+    # Use osascript to run AppleScript that checks for windows of a process.
+    # The result ("true" or "false") is captured.
+    osascript -e "tell application \"System Events\" to return (count of windows of process \"$1\") > 0" 2>/dev/null
+}
+
+if ! command -v fzf &>/dev/null || ! command -v op &>/dev/null; then
+    echo "❌ Error: Missing dependency. Please ensure 'fzf' and 'op' (1Password CLI) are installed and in your PATH."
+    exit 1
+fi
+
+echo "➡️ Fetching VPN profiles from Tunnelblick..."
+
+SELECTED_PROFILE=$(osascript -e "tell application \"/Applications/Tunnelblick.app\"" -e "get configurations" -e "end tell" | sed 's/configuration //g' | sed 's/, /\n/g' | fzf --prompt="Select VPN profile: " --height="10%" --query="$1" --select-1)
+
+if [[ -z "$SELECTED_PROFILE" ]]; then
+    printf "👋 Canceled. No profile selected.\n"
+    exit 0
+fi
+
+if ! op item get "app://${SELECTED_PROFILE}.vpn" --otp | pbcopy; then
+    printf "❌ Error: Failed to get OTP from 1Password. Check item name and if you are logged in.\n"
+    exit 1
+fi
+
+echo "🔄 Connecting to VPN profile: $SELECTED_PROFILE"
+echo "📋 OTP copied to clipboard: $(pbpaste)"
+
+osascript -e "tell application \"/Applications/Tunnelblick.app\"" -e "connect \"${SELECTED_PROFILE}\"" -e "end tell"
+
+echo "👀 Waiting for '$TARGET_APP' to open a window..."
+echo "ℹ️  Note: Your terminal requires Accessibility permissions in 'System Settings > Privacy & Security'."
+
+while [ "$(app_has_window "$TARGET_APP")" != "true" ]; do
+    sleep $POLL_INTERVAL
+done
+
+echo "✅ '$TARGET_APP' window detected. Now waiting for it to close..."
+
+while [ "$(app_has_window "$TARGET_APP")" == "true" ]; do
+    sleep $POLL_INTERVAL
+done
+
+echo "👍 '$TARGET_APP' has closed. Switching focus to '$SWITCH_TO_APP'..."
+
+osascript -e "tell application \"$SWITCH_TO_APP\" to activate"
+
+echo "✨ Done."

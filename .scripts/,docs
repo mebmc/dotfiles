@@ -1,0 +1,141 @@
+#!/usr/bin/env bash
+
+# Quick Docs - Open documentation quickly from terminal
+# Usage: docs [doc_name]
+#   - If doc_name is provided and matches exactly, opens directly
+#   - Otherwise, shows fzf selector
+
+# Documentation URLs - Add more entries here
+declare -A DOCS=(
+    ["ansible"]="https://docs.ansible.com/ansible/latest/collections/index.html"
+    ["terraform"]="https://developer.hashicorp.com/terraform/language"
+    ["registry"]="https://registry.terraform.io/providers/hashicorp/aws/latest/docs"
+    ["registry-aws-ec2"]="https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance"
+    ["dockerfile"]="https://docs.docker.com/engine/reference/builder/"
+    ["bakefile"]="https://docs.docker.com/build/bake/"
+    ["compose"]="https://docs.docker.com/compose/compose-file/"
+    ["awscli"]="https://docs.aws.amazon.com/cli/latest/userguide/"
+    ["task"]="https://taskfile.dev/usage/"
+    ["gitlab"]="https://docs.gitlab.com/ee/ci/yaml/"
+    ["gitlab-variables"]="https://docs.gitlab.com/ee/ci/variables/predefined_variables.html"
+    ["bash-cheatsheet"]="https://devhints.io/bash"
+    ["tcpdump-cheatsheet"]="https://www.tcpdump.org/manpages/tcpdump.1.html"
+    ["kubernetes"]="https://kubernetes.io/docs/home/"
+    ["helm"]="https://helm.sh/docs/"
+    ["prometheus"]="https://prometheus.io/docs/"
+    ["grafana"]="https://grafana.com/docs/"
+    ["nginx"]="https://nginx.org/en/docs/"
+    ["redis"]="https://redis.io/documentation"
+    ["postgresql"]="https://www.postgresql.org/docs/"
+    ["mysql"]="https://dev.mysql.com/doc/"
+    ["mongodb"]="https://docs.mongodb.com/"
+    ["git"]="https://git-scm.com/docs"
+    ["vim-cheatsheet"]="https://vim.rtorr.com/"
+    ["tmux-cheatsheet"]="https://tmuxcheatsheet.com/"
+    ["jj"]="https://jj-vcs.github.io/jj/latest/cli-reference/"
+    ["jj-revset"]="https://jj-vcs.github.io/jj/latest/revsets/"
+)
+
+function show_help() {
+    echo "Usage: $0 [doc_name|--list|--help]"
+    echo ""
+    echo "Options:"
+    echo "  doc_name    Open specific documentation (e.g., ansible, terraform)"
+    echo "  --list      Show all available documentation"
+    echo "  --help      Show this help message"
+    echo ""
+    echo "If no argument is provided, opens fzf selector to choose documentation."
+}
+
+function list_docs() {
+    echo "Available documentation:"
+    for doc in $(printf '%s\n' "${!DOCS[@]}" | sort); do
+        printf "  %-20s %s\n" "$doc" "${DOCS[$doc]}"
+    done
+}
+
+function main() {
+    local selected_doc=""
+    local query="$1"
+
+    # Handle special arguments
+    case "$query" in
+        --help|-h)
+            show_help
+            exit 0
+            ;;
+        --list|-l)
+            list_docs
+            exit 0
+            ;;
+    esac
+
+    # If a specific doc name is provided and exists, use it directly
+    if [[ -n "$query" && -n "${DOCS[$query]}" ]]; then
+        selected_doc="$query"
+    else
+        # Check if fzf is available
+        if ! command -v fzf >/dev/null 2>&1; then
+            echo "Error: fzf is required for interactive selection"
+            echo "Install fzf or provide a specific doc name"
+            echo "Use --list to see available options"
+            exit 1
+        fi
+
+        # Show fzf selector with all available docs
+        local doc_list=""
+        for doc in "${!DOCS[@]}"; do
+            doc_list+="$doc"$'\n'
+        done
+
+        selected_doc=$(echo -n "$doc_list" | sort | fzf \
+            --prompt="Select Documentation: " \
+            --height="50%" \
+            --query="$query" \
+            --select-1 \
+            --exit-0 \
+            --preview="echo 'URL: ${DOCS[{}]}'" \
+            --preview-window="down:2:wrap"
+        )
+    fi
+
+    # Open the selected documentation
+    if [[ -n "$selected_doc" && -n "${DOCS[$selected_doc]}" ]]; then
+        local url="${DOCS[$selected_doc]}"
+        echo "Opening: $selected_doc -> $url"
+
+        # Open URL based on OS
+        case "$(uname -s)" in
+            Darwin)
+                open "$url"
+                # Switch back to Ghostty after a brief delay
+                (sleep 0.5 && osascript -e 'tell application "Ghostty" to activate') &
+                ;;
+            Linux)
+                if command -v xdg-open >/dev/null 2>&1; then
+                    xdg-open "$url"
+                elif command -v firefox >/dev/null 2>&1; then
+                    firefox "$url" &
+                elif command -v google-chrome >/dev/null 2>&1; then
+                    google-chrome "$url" &
+                else
+                    echo "No suitable browser found. URL: $url"
+                fi
+                ;;
+            *)
+                echo "Unsupported OS. URL: $url"
+                ;;
+        esac
+    else
+        if [[ -n "$query" ]]; then
+            echo "Documentation '$query' not found. Use --list to see available options."
+            exit 1
+        else
+            echo "No documentation selected."
+            exit 1
+        fi
+    fi
+}
+
+# Run main function with all arguments
+main "$@"
