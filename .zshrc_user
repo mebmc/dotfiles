@@ -8,6 +8,7 @@ fi
 
 # Aliases and functions
 
+alias ai="claude"
 alias ca="c $HOME/.config/nvim"
 alias cv="c $HOME/.config/astronvim"
 # alias colors="~/.scripts/colors.sh"
