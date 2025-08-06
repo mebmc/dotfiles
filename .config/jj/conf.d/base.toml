@@ -1,5 +1,5 @@
 [ui]
-default-command = "log"
+default-command = "l"
 editor = "nvim"
 ui.diff-formatter = "git"
 pager = ["delta", "--diff-so-fancy"]
@@ -15,29 +15,40 @@ program = "delta"
 edit-args = ["$left", "$right"]
 
 [aliases]
+ab = ["abandon"]
 adv = ["bookmark", "move", "--to", "@-"]
 auto = ["utils", ""]
 blame = ["file", "annotate"]
 bm = ["bookmark"]
 bmm = ["bookmark", "move", "master", "--to"]
+d = ["diff"]
+dr = ["diff", "-r"]
+fo = ["bookmark", "move", "master", "--to", "master@origin"] # fix origin
 fs = ["file"]
 l = ["log", "-r", "@ | ancestors(remote_bookmarks().., 2) | trunk()"]
 la = ["log", "-r", "all()"]
+lc = ["log", "-r", "(@ | ancestors(remote_bookmarks().., 2) | trunk()) & ~descendants(stash)"]
 ld = ["log", "-r", "::@ & ~remote_bookmarks()"]
 lp = ["log", "-r", "remote_bookmarks() & (mine() | committer())"]
 lr = ["log", "-r", "remote_bookmarks()"]
 lrm = ["log", "-r", "bookmarks() & ~(main | remote_bookmarks())"]
 lrr = ["log", "-r", "mine() & bookmarks() & ~remote_bookmarks()"]
+ls = ["log", "-r", "stash | children(stash)"]
+master = ["new", "-d", "master"]
+mv-stash = ["rebase", "-s", "stash", "-d", "master"]
+nm = ["new", "-d", "master"] # new master
+ns = ["new", "-d", "stash"] # new stash
 pu = ["git", "push", "--allow-new"]
 pull = ["git", "pull"]
 push = ["git", "push", "--allow-new"]
 roll = ["bookmark", "move", "--to", "@-"]
-sq = ["squash"]
+s = ["diff", "-s"]
+sp = ["split", "-i"]
+sq = ["squash", "-i"]
+sr = ["diff", "-s", "-r"]
+stash = ["rebase", "-d", "stash", "-r"]
 sw = ["edit"]
 up = ["git", "fetch"]
-fo = ["bookmark", "move", "master", "--to", "master@origin"] # fix origin
-nm = ["new", "-d", "master"] # new master
-ns = ["new", "-d", "stash"] # new stash
 
 [core]
 fsmonitor = "watchman"
@@ -53,7 +64,7 @@ program = "op-ssh-sign"
 allowed-signers = "$HOME/.config/git/allowed_signers"
 
 [git]
-private-commits = "description(glob:'wip:*') | description(glob:'private:*')"
+private-commits = "description(glob:'claude(*):*') | description(glob:'wip:*') | description(glob:'private:*')"
 
 [snapshot]
 max-new-file-size = "64MiB"
@@ -74,7 +85,3 @@ concat(
   diff.git(),
 )
 '''
-
-[user]
-name = "Ben McDonald"
-email = "ben.mcdonald@2simple.com"
