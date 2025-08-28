@@ -180,6 +180,10 @@ if hash atuin 2>/dev/null; then
   eval "$(atuin init zsh --disable-up-arrow --disable-ctrl-r)"
 fi
 
+if hash glab 2>/dev/null; then
+  eval "$(glab completion -s zsh)"
+fi
+
 # Add zshrc user config
 source ${HOME}/.zshrc_user
 
@@ -187,7 +191,6 @@ source ${HOME}/.zshrc_user
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 eval "$(zoxide init --cmd cd zsh)"
-export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"
 
 # pnpm
 export PNPM_HOME="/Users/bmc/Library/pnpm"
@@ -196,3 +199,9 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
+
+if [[ -f "$HOME/.motd" ]]; then
+	cat "$HOME/.motd"
+fi
+
+#eval "$(starship init zsh)"

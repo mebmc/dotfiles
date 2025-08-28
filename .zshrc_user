@@ -9,6 +9,8 @@ fi
 # Aliases and functions
 
 alias ai="claude"
+alias cld="claude"
+
 alias ca="c $HOME/.config/nvim"
 alias cv="c $HOME/.config/astronvim"
 # alias colors="~/.scripts/colors.sh"
@@ -228,12 +230,6 @@ function ssw() {
     | sd ' ' '\n' | grep -vE "(^Host|\*)" \
     | fzf --query="$*" --prompt=' 󱘖 SSH Work  ' --height=~50% --layout=reverse --border --exit-0)
   ssh $HOST
-}
-
-## AI
-
-function fai () {
-  export OPENAI_API_KEY=$(op item get "OpenAI API Key" --fields label="api key")
 }
 
 ## Env
