@@ -1,65 +1,244 @@
-# Starship config
-
-# Don't print a new line at the start of the prompt
+format = '''$os$directory$all$character'''
+right_format = ''
 add_newline = true
-#prompt_order=["rust","line_break","package","line_break","character"]
-scan_timeout = 30
-command_timeout = 2500
+command_timeout = 120
+scan_timeout = 15
 
-[character]      # The name of the module we are configuring is "character"
-success_symbol = "[❯❯❯](bold green)"
-error_symbol = "[✗✗✗](bold red)"
-vimcmd_symbol = "[❮❮❮](bold blue)"
-vimcmd_visual_symbol = "[❮❮❮](bold purple)"
+# custom module for jj status
+[custom.jj]
+description = "The current jj status"
+# when = "jj --ignore-working-copy root"
+detect_folders = [".jj"]
+symbol = "🥋 "
+shell = ["sh", "--norc", "--noprofile"]
+command = '''
+jj log --revisions @ --no-graph --ignore-working-copy --color always --limit 1 --template '
+  separate(" ",
+    change_id.shortest(4),
+    bookmarks,
+    "|",
+    concat(
+      if(conflict, "💥"),
+      if(divergent, "🚧"),
+      if(hidden, "👻"),
+      if(immutable, "🔒"),
+    ),
+    raw_escape_sequence("\x1b[1;32m") ++ if(empty, "(empty)"),
+    raw_escape_sequence("\x1b[1;32m") ++ coalesce(
+      truncate_end(29, description.first_line(), "…"),
+      "(no description set)",
+    ) ++ raw_escape_sequence("\x1b[0m"),
+  )
+'
+'''
 
-[shell]
-zsh_indicator = ""
-# fish_indicator = ""
-disabled = false
+[aws]
+symbol = "  "
+[aws.region_aliases]
+eu-west-1 = 'eu'
 
-[shlvl]
-threshold = 3
-disabled = false
+[buf]
+symbol = " "
 
-[username]
-format = "[$user]($style) in "
-show_always = true
+[bun]
+symbol = " "
 
-[hostname]
-ssh_only = false
+[c]
+symbol = " "
+
+[cpp]
+symbol = " "
+
+[cmake]
+symbol = " "
+
+[conda]
+symbol = " "
+
+[crystal]
+symbol = " "
+
+[dart]
+symbol = " "
+
+[deno]
+symbol = " "
 
 [directory]
-truncation_length = 3
-truncate_to_repo = true
+format = '[$path]($style)[$read_only]($read_only_style) '
+read_only = " 󰌾"
+truncate_to_repo = false
+truncation_length = 0
+style = "31"
+repo_root_style = "39"
+before_repo_root_style = "31"
+read_only_style = "red"
 
-[time]
-disabled = false
-format = "🕙[ $time ]($style)"
-utc_time_offset = "1"
-style = "#666666"
+[docker_context]
+symbol = " "
 
-[cmd_duration]
-show_notifications = false
-min_time_to_notify = 30_000
+[elixir]
+symbol = " "
+
+[elm]
+symbol = " "
+
+[fennel]
+symbol = " "
+
+[fossil_branch]
+symbol = " "
+
+[gcloud]
+symbol = "  "
+
+[git_branch]
+disabled = true
+symbol = " "
 
 [git_commit]
-commit_hash_length = 40
-only_detached = false
+disabled = true
+tag_symbol = '  '
+
+[git_metrics]
+disabled = true
 
 [git_status]
-#untracked_count.enabled = true
-#show_sync_count = true
 disabled = true
 
-[jobs]
-symbol_threshold = 0
-number_threshold = 0
+[golang]
+symbol = " "
 
-[custom.sudo]
-command = "echo sudo"
-when = "sudo -n true"
-style = "bold fg:#ffb05b"
-format = "\\([$output]($style)\\) "
+[guix_shell]
+symbol = " "
 
-[battery]
-disabled = true
+[haskell]
+symbol = " "
+
+[haxe]
+symbol = " "
+
+[hg_branch]
+symbol = " "
+
+[hostname]
+ssh_symbol = " "
+
+[java]
+symbol = " "
+
+[julia]
+symbol = " "
+
+[kotlin]
+symbol = " "
+
+[lua]
+symbol = " "
+
+[memory_usage]
+symbol = "󰍛 "
+
+[meson]
+symbol = "󰔷 "
+
+[nim]
+symbol = "󰆥 "
+
+[nix_shell]
+symbol = " "
+
+[nodejs]
+symbol = " "
+
+[ocaml]
+symbol = " "
+
+[os]
+disabled = false
+
+[os.symbols]
+Alpaquita = " "
+Alpine = " "
+AlmaLinux = " "
+Amazon = " "
+Android = " "
+Arch = " "
+Artix = " "
+CachyOS = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = "󰛓 "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Illumos = "󰈸 "
+Kali = " "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+Nobara = " "
+OpenBSD = "󰈺 "
+openSUSE = " "
+OracleLinux = "󰌷 "
+Pop = " "
+Raspbian = " "
+Redhat = " "
+RedHatEnterprise = " "
+RockyLinux = " "
+Redox = "󰀘 "
+Solus = "󰠳 "
+SUSE = " "
+Ubuntu = " "
+Unknown = " "
+Void = " "
+Windows = "󰍲 "
+
+[package]
+symbol = "󰏗 "
+
+[perl]
+symbol = " "
+
+[php]
+symbol = " "
+
+[pijul_channel]
+symbol = " "
+
+[pixi]
+symbol = "󰏗 "
+
+[python]
+symbol = " "
+
+[rlang]
+symbol = "󰟔 "
+
+[ruby]
+symbol = " "
+
+[rust]
+symbol = "󱘗 "
+
+[scala]
+symbol = " "
+
+[swift]
+symbol = " "
+
+[zig]
+symbol = " "
+
+[gradle]
+symbol = " "
