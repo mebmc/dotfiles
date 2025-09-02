@@ -1,0 +1,107 @@
+---
+
+version: "3"
+
+tasks:
+  default:
+    cmds:
+      - task --list-all
+
+  docker:bake:
+    cmd: docker buildx bake
+
+  docker:run:
+    env:
+      TAG: latest
+    cmd: docker run --rm -it dotfiles:${TAG}
+
+  docker:root:
+    env:
+      TAG: latest
+    cmd: docker run --rm -it -u root dotfiles:${TAG}
+
+  restow:all:
+    cmd: stow --target=$HOME --restow */
+
+  delete:all:
+    cmd: stow --target=$HOME --restow */
+
+  stow:_all:
+    deps:
+      - stow:_common
+      - stow:_extra
+
+  stow:_common:
+    deps:
+      - stow:fish
+      - stow:bash
+      - stow:git
+      - stow:helix
+      - stow:jujutsu
+      - stow:mise
+      - stow:starship
+      - stow:tmux
+      - stow:vim
+      - stow:zsh
+
+  stow:_extra:
+    deps:
+      - stow:linux
+      - stow:macos
+      - stow:terminals
+      - stow:zellij
+
+  stow:bash:
+    cmd: stow --target=$HOME --restow bash
+
+  stow:fish:
+    cmd: stow --target=$HOME --restow fish
+
+  stow:git:
+    cmd: stow --target=$HOME --restow git
+
+  stow:helix:
+    cmd: stow --target=$HOME --restow helix
+
+  stow:jujutsu:
+    cmd: stow --target=$HOME --restow jujutsu
+
+  stow:linux:
+    cmd: stow --target=$HOME --restow linux
+
+  stow:macos:
+    cmd: stow --target=$HOME --restow macos
+
+  stow:mise:
+    cmd: stow --target=$HOME --restow mise
+
+  stow:starship:
+    cmd: stow --target=$HOME --restow starship
+
+  stow:terminals:
+    cmd: stow --target=$HOME --restow terminals
+
+  stow:tmux:
+    cmd: stow --target=$HOME --restow tmux
+
+  stow:tridactyl:
+    cmd: stow --target=$HOME --restow tridactyl
+
+  stow:vim:
+    cmd: stow --target=$HOME --restow vim
+
+  stow:zellij:
+    cmd: stow --target=$HOME --restow zellij
+
+  stow:zsh:
+    cmd: stow --target=$HOME --restow zsh
+
+
+  delete:fish:
+    cmd: stow --verbose --target=$HOME --delete fish
+
+  delete:vim:
+    cmd: stow --verbose --target=$HOME --delete vim
+
+  delete:zsh:
+    cmd: stow --verbose --target=$HOME --delete zsh
