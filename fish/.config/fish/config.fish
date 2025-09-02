@@ -40,6 +40,9 @@ end
 if test -d $HOME/.local/share/mise/shims
     fish_add_path -g $HOME/.local/share/mise/shims
 end
+if test -d /mise/shims
+    fish_add_path -g /mise/shims
+end
 fish_add_path -g $HOME/.local/bin
 fish_add_path -g $HOME/.scripts
 
