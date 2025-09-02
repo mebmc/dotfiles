@@ -15,6 +15,9 @@ set ttimeout
 set ttimeoutlen=1
 set ttyfast
 
+"" Paste
+set paste
+
 "" Fix backspace indent
 set backspace=indent,eol,start
 
@@ -57,6 +60,10 @@ let g:session_autoload = "no"
 let g:session_autosave = "no"
 let g:session_command_aliases = 1
 
+" netrw config
+let g:netrw_liststyle = 1
+let g:netrw_sizestyle = "H"
+
 "******************************************************************************
 "" Buffer Settings
 "******************************************************************************
@@ -78,8 +85,10 @@ let no_buffers_menu=1
 
 set updatetime=300
 
-set mouse=
-set ttymouse= 
+set mouse=a
+set ttymouse=sgr
+" set mouse=
+" set ttymouse= 
 
 set mousemodel=popup
 set t_Co=256
@@ -123,7 +132,7 @@ set title
 set titleold="Terminal"
 set titlestring=%F
 
-set statusline=%F%m%r%h%w%=(%{&ff}/%Y)\ (line\ %l\/%L,\ col\ %c)\
+set statusline=%F%m%r%h%w%=(%{&ff}/%Y)\ (line\ %l\/%L,\ col\ %c)
 
 "******************************************************************************
 "" Abbreviations
@@ -230,6 +239,10 @@ nnoremap <Tab> gt
 nnoremap <S-Tab> gT
 nnoremap <silent> <S-t> :tabnew<CR>
 
+"" File management
+nnoremap - :Explore<CR>
+nnoremap _ :Sexplore<CR>
+
 "" Set working directory
 nnoremap <leader>. :lcd %:p:h<CR>
 
@@ -263,6 +276,38 @@ vmap > >gv
 "" Move visual block
 vnoremap J :m '>+1<CR>gv=gv
 vnoremap K :m '<-2<CR>gv=gv
+
+"******************************************************************************
+" OSC52 copy to local clipboard (no plugins), supports y/d/c, Visual, dd, "*d
+"******************************************************************************
+
+if has('unix') && filereadable('/dev/tty')
+  function! s:Osc52Send(text) abort
+    if empty(a:text) | return | endif
+    if strlen(a:text) > 200000 | return | endif
+    let b64 = system('base64 | tr -d "\n"', a:text)
+    call writefile(["\e]52;c;" . b64 . "\x07"], '/dev/tty', 'b')
+  endfunction
+
+  function! s:Osc52Copy(ev) abort
+    if index(['y','d','c'], a:ev.operator) < 0 | return | endif
+    if a:ev.regname ==# '_' | return | endif
+    let r = a:ev.regname ==# '' ? '"' : a:ev.regname
+    let txt = getreg(r, 1)
+    if a:ev.regtype ==# 'V' && txt !~ "\n$"
+      let txt ..= "\n"
+    endif
+    call s:Osc52Send(txt)
+  endfunction
+
+  augroup osc52_clipboard
+    autocmd!
+    autocmd TextYankPost * call s:Osc52Copy(v:event)
+  augroup END
+
+  vnoremap <silent> <leader>y y:call <SID>Osc52Send(getreg('"',1))<CR>
+  vnoremap <silent> <LeftRelease> y:call <SID>Osc52Send(getreg('"',1))<CR>
+endif
 
 "******************************************************************************
 "" Source theme
