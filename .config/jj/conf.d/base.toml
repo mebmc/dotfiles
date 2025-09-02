@@ -23,6 +23,7 @@ bm = ["bookmark"]
 bmm = ["bookmark", "move", "master", "--to"]
 d = ["diff"]
 dr = ["diff", "-r"]
+fix-origin = ["bookmark", "move", "master", "--to", "master@origin"] # fix origin
 fo = ["bookmark", "move", "master", "--to", "master@origin"] # fix origin
 fs = ["file"]
 l = ["log", "-r", "@ | ancestors(remote_bookmarks().., 2) | trunk()"]
