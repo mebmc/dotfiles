@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+#
+# Title:        Tunnelblick VPN Connector
+# Description:  A script to select a Tunnelblick VPN profile, get its OTP from 1Password,
+#               connect, wait for the connection dialog to close, and then switch to a
+#               specified application.
+# Dependencies: fzf, op (1Password CLI), Tunnelblick
+# Permissions:  This script requires the terminal application (e.g., Terminal.app) to have
+#               Accessibility permissions in macOS System Settings for window detection.
+
+# --- Configuration ---
+# The application process name to watch for authentication windows.
+readonly TARGET_APP="Tunnelblick"
+# The application to switch to after the VPN is connected.
+readonly SWITCH_TO_APP="Ghostty"
+# How many seconds to wait between checking for window state changes.
+readonly POLL_INTERVAL=2
+
+# --- Functions ---
+
+# A utility function to check if an application window is currently open.
+# Uses AppleScript to query System Events about the number of windows for a process.
+#
+# @param $1 - The name of the application process to check (e.g., "Tunnelblick").
+# @return "true" if one or more windows exist, otherwise "false".
+app_has_window() {
+    local app_name="$1"
+    # The '2>/dev/null' suppresses potential errors if the process doesn't exist yet.
+    osascript -e "tell application \"System Events\" to return (count of windows of process \"${app_name}\") > 0" 2>/dev/null
+}
+
+# Fetches the list of VPN configurations from Tunnelblick and prompts the user
+# to select one using fzf.
+#
+# @return The name of the selected VPN profile.
+get_vpn_profile() {
+    printf "➡️  Fetching VPN profiles from Tunnelblick...\n"
+
+    # This AppleScript gets the names of all configurations and returns them as a
+    # newline-separated string, which is perfect for piping into fzf.
+    # This avoids the need for external tools like sed.
+    local profiles
+    profiles=$(osascript -e '
+        tell application "Tunnelblick"
+            set config_list to get name of every configuration
+        end tell
+        set AppleScript'\''s text item delimiters to linefeed
+        return config_list as text
+    ')
+
+    # Use fzf to present the list of profiles for interactive selection.
+    # --select-1 automatically selects if there's only one match.
+    # The selected profile is returned from the function.
+    fzf --prompt="Select VPN profile: " --height="20%" --select-1 <<<"$profiles"
+}
+
+# --- Main Script Logic ---
+
+# Ensure all dependencies are met before starting.
+if ! command -v fzf &>/dev/null || ! command -v op &>/dev/null; then
+    printf "❌ Error: Missing dependency. Please ensure 'fzf' and 'op' are installed and in your PATH.\n"
+    exit 1
+fi
+
+# Call the function to get the user's selected profile.
+SELECTED_PROFILE=$(get_vpn_profile)
+
+# If the user pressed 'Esc' in fzf, SELECTED_PROFILE will be empty. Exit gracefully.
+if [[ -z "$SELECTED_PROFILE" ]]; then
+    printf "👋 Canceled. No profile selected.\n"
+    exit 0
+fi
+
+printf "🔄 Connecting to VPN profile: %s\n" "$SELECTED_PROFILE"
+
+# Get the One-Time Password from 1Password and copy it to the clipboard.
+# This assumes your 1Password item is named to match the convention: "app://<Profile Name>.vpn"
+# If the 'op' command fails, it prints an error and exits.
+if ! op item get "app://${SELECTED_PROFILE}.vpn" --otp | pbcopy; then
+    printf "❌ Error: Failed to get OTP from 1Password. Check item name and if you are logged in.\n"
+    exit 1
+fi
+
+printf "📋 OTP for '%s' copied to clipboard.\n" "$SELECTED_PROFILE"
+
+# Initiate the VPN connection using AppleScript.
+osascript -e "tell application \"Tunnelblick\" to connect \"${SELECTED_PROFILE}\""
+
+# --- Window Watching ---
+
+printf "👀 Waiting for '%s' authentication window to appear...\n" "$TARGET_APP"
+printf "ℹ️  Note: Your terminal needs Accessibility permissions for this to work.\n"
+
+# Loop 1: Wait until the Tunnelblick authentication window appears.
+while [[ "$(app_has_window "$TARGET_APP")" != "true" ]]; do
+    sleep $POLL_INTERVAL
+done
+
+printf "✅ '%s' window detected. Waiting for connection to complete and window to close...\n" "$TARGET_APP"
+
+# Loop 2: Wait until the authentication window disappears (i.e., connection is complete or canceled).
+while [[ "$(app_has_window "$TARGET_APP")" == "true" ]]; do
+    sleep $POLL_INTERVAL
+done
+
+printf "👍 '%s' window has closed. Switching focus to '%s'...\n" "$TARGET_APP" "$SWITCH_TO_APP"
+
+# Final Action: Activate the target application, bringing it to the foreground.
+osascript -e "tell application \"$SWITCH_TO_APP\" to activate"
+
+printf "✨ Done.\n"

@@ -4,6 +4,8 @@ if [[ -f /usr/bin/task ]]; then
   /usr/bin/task "$@"
 elif [[ -f /usr/bin/go-task ]]; then
   /usr/bin/go-task "$@"
+elif [[ -f /opt/homebrew/bin/task ]]; then
+  /opt/homebrew/bin/task "$@"
 else
   echo "go-task is not installed"
   exit 1
