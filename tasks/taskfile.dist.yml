@@ -1,0 +1,26 @@
+---
+
+version: 3
+
+tasks:
+  default:
+    cmds:
+      - task --list-all
+
+  docker:stop:
+    cmds:
+      - if [[ "x{{.CLI_ARGS}}" == "x" ]]; then echo "No filter set"; exit 1; fi
+      - echo "filter {{.CLI_ARGS}}"
+      - docker rm $(docker ps -aqf "name={{.CLI_ARGS}}*")
+
+  redis:start:
+    cmds:
+      - docker run --rm -it --name tasks-redis -d -p 6379:6379 redis:latest
+
+  redis:cli:
+    cmds:
+      - docker exec -it tasks-redis redis-cli
+
+  redis:stop:
+    cmds:
+      - docker stop tasks-redis
