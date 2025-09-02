@@ -4,15 +4,29 @@
 
 set -g PATH "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
-# set -g PATH "$HOME/.nix-profile/bin:/opt/homebrew/bin:/opt/homebrew/opt/coreutils/libexec/gnubin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/mnt/c/Windows/System32/OpenSSH:$HOME/.local/bin:$HOME/.scripts:$HOME/go/bin:$HOME/.cargo/bin:$HOME/.npm-packages:$HOME/.ghcup/bin:/usr/share/bcc/tools:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+# /mnt/c/Windows/System32/OpenSSH
+# $HOME/.ghcup/bin
+# /usr/share/bcc/tools
 
 
 # -----------------------------------------------------------------------------
 # PATH tweaks (once; avoid running heavy stuff on every shell)
 # -----------------------------------------------------------------------------
 
+if test -d $HOME/.npm-packages
+    fish_add_path -g $HOME/.npm-packages
+end
+if test -d $HOME/.cargo/bin
+    fish_add_path -g $HOME/.cargo/bin
+end
+if test -d $HOME/go/bin
+    fish_add_path -g $HOME/go/bin
+end
 if test -d $HOME/.nix-profile/bin
     fish_add_path -g $HOME/.nix-profile/bin
+end
+if test -d /home/linuxbrew/.linuxbrew/sbin
+    fish_add_path -g /home/linuxbrew/.linuxbrew/sbin
 end
 if test -d /home/linuxbrew/.linuxbrew/bin
     fish_add_path -g /home/linuxbrew/.linuxbrew/bin
