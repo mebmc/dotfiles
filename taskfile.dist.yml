@@ -4,8 +4,41 @@ version: "3"
 
 tasks:
   default:
+    desc: Show help by default
     cmds:
-      - task --list-all
+      - task: help
+
+  help:
+    desc: Show help and common commands
+    silent: true
+    cmds:
+      - |
+        cat <<'EOF'
+        Dotfiles (GNU Stow) — Tasks & Usage
+
+        Usage:
+          task help                 Show this help
+          task                      List all available tasks
+
+        Common workflows:
+          task restow:all           Restow everything after updates
+          task restow:<name>        Restow one tool (e.g., fish, vim, zsh)
+          task delete:<name>        Unstow one tool
+          task list                 List all tasks
+
+        Manual stow commands:
+          stow --target=$HOME --restow <dir>
+          stow --target=$HOME --delete <dir>
+          stow --target=$HOME --adopt  <dir>
+
+        Docker workflows:
+          task docker:bake          Build the dev image
+          TAG=latest task docker:run   Run the image as user
+          TAG=latest task docker:root  Run the image as root
+        EOF
+
+  list:
+    cmd: task --list-all
 
   docker:bake:
     cmd: docker buildx bake
@@ -24,84 +57,154 @@ tasks:
     cmd: stow --target=$HOME --restow */
 
   delete:all:
-    cmd: stow --target=$HOME --restow */
+    cmd: stow --target=$HOME --delete */
 
-  stow:_all:
-    deps:
-      - stow:_common
-      - stow:_extra
+  restow:bash:
+    cmd: stow --target=$HOME --restow bash/
 
-  stow:_common:
-    deps:
-      - stow:fish
-      - stow:bash
-      - stow:git
-      - stow:helix
-      - stow:jujutsu
-      - stow:mise
-      - stow:starship
-      - stow:tmux
-      - stow:vim
-      - stow:zsh
+  restow:fish:
+    cmd: stow --target=$HOME --restow fish/
 
-  stow:_extra:
-    deps:
-      - stow:linux
-      - stow:macos
-      - stow:terminals
-      - stow:zellij
+  restow:git:
+    cmd: stow --target=$HOME --restow git/
 
-  stow:bash:
-    cmd: stow --target=$HOME --restow bash
+  restow:helix:
+    cmd: stow --target=$HOME --restow helix/
 
-  stow:fish:
-    cmd: stow --target=$HOME --restow fish
+  restow:jujutsu:
+    cmd: stow --target=$HOME --restow jujutsu/
 
-  stow:git:
-    cmd: stow --target=$HOME --restow git
+  restow:k9s:
+    cmd: stow --target=$HOME --restow k9s/
 
-  stow:helix:
-    cmd: stow --target=$HOME --restow helix
+  restow:linux:
+    cmd: stow --target=$HOME --restow linux/
 
-  stow:jujutsu:
-    cmd: stow --target=$HOME --restow jujutsu
+  restow:llm:
+    cmd: stow --target=$HOME --restow llm/
 
-  stow:linux:
-    cmd: stow --target=$HOME --restow linux
+  restow:logs:
+    cmd: stow --target=$HOME --restow logs/
 
-  stow:macos:
-    cmd: stow --target=$HOME --restow macos
+  restow:macos:
+    cmd: stow --target=$HOME --restow macos/
 
-  stow:mise:
-    cmd: stow --target=$HOME --restow mise
+  restow:mise:
+    cmd: stow --target=$HOME --restow mise/
 
-  stow:starship:
-    cmd: stow --target=$HOME --restow starship
+  restow:neovim:
+    cmd: stow --target=$HOME --restow neovim/
 
-  stow:terminals:
-    cmd: stow --target=$HOME --restow terminals
+  restow:nix:
+    cmd: stow --target=$HOME --restow nix/
 
-  stow:tmux:
-    cmd: stow --target=$HOME --restow tmux
+  restow:os:
+    cmd: stow --target=$HOME --restow os/
 
-  stow:tridactyl:
-    cmd: stow --target=$HOME --restow tridactyl
+  restow:python:
+    cmd: stow --target=$HOME --restow python/
 
-  stow:vim:
-    cmd: stow --target=$HOME --restow vim
+  restow:scripts:
+    cmd: stow --target=$HOME --restow scripts/
 
-  stow:zellij:
-    cmd: stow --target=$HOME --restow zellij
+  restow:starship:
+    cmd: stow --target=$HOME --restow starship/
 
-  stow:zsh:
-    cmd: stow --target=$HOME --restow zsh
+  restow:tasks:
+    cmd: stow --target=$HOME --restow tasks/
 
+  restow:terminals:
+    cmd: stow --target=$HOME --restow terminals/
+
+  restow:tmux:
+    cmd: stow --target=$HOME --restow tmux/
+
+  restow:tridactyl:
+    cmd: stow --target=$HOME --restow tridactyl/
+
+  restow:utils:
+    cmd: stow --target=$HOME --restow utils/
+
+  restow:vim:
+    cmd: stow --target=$HOME --restow vim/
+
+  restow:zellij:
+    cmd: stow --target=$HOME --restow zellij/
+
+  restow:zsh:
+    cmd: stow --target=$HOME --restow zsh/
+
+  delete:bash:
+    cmd: stow --target=$HOME --delete bash/
 
   delete:fish:
-    cmd: stow --verbose --target=$HOME --delete fish
+    cmd: stow --target=$HOME --delete fish/
+
+  delete:git:
+    cmd: stow --target=$HOME --delete git/
+
+  delete:helix:
+    cmd: stow --target=$HOME --delete helix/
+
+  delete:jujutsu:
+    cmd: stow --target=$HOME --delete jujutsu/
+
+  delete:k9s:
+    cmd: stow --target=$HOME --delete k9s/
+
+  delete:linux:
+    cmd: stow --target=$HOME --delete linux/
+
+  delete:llm:
+    cmd: stow --target=$HOME --delete llm/
+
+  delete:logs:
+    cmd: stow --target=$HOME --delete logs/
+
+  delete:macos:
+    cmd: stow --target=$HOME --delete macos/
+
+  delete:mise:
+    cmd: stow --target=$HOME --delete mise/
+
+  delete:neovim:
+    cmd: stow --target=$HOME --delete neovim/
+
+  delete:nix:
+    cmd: stow --target=$HOME --delete nix/
+
+  delete:os:
+    cmd: stow --target=$HOME --delete os/
+
+  delete:python:
+    cmd: stow --target=$HOME --delete python/
+
+  delete:scripts:
+    cmd: stow --target=$HOME --delete scripts/
+
+  delete:starship:
+    cmd: stow --target=$HOME --delete starship/
+
+  delete:tasks:
+    cmd: stow --target=$HOME --delete tasks/
+
+  delete:terminals:
+    cmd: stow --target=$HOME --delete terminals/
+
+  delete:tmux:
+    cmd: stow --target=$HOME --delete tmux/
+
+  delete:tridactyl:
+    cmd: stow --target=$HOME --delete tridactyl/
+
+  delete:utils:
+    cmd: stow --target=$HOME --delete utils/
 
   delete:vim:
-    cmd: stow --verbose --target=$HOME --delete vim
+    cmd: stow --target=$HOME --delete vim/
+
+  delete:zellij:
+    cmd: stow --target=$HOME --delete zellij/
 
   delete:zsh:
-    cmd: stow --verbose --target=$HOME --delete zsh
+    cmd: stow --target=$HOME --delete zsh/
