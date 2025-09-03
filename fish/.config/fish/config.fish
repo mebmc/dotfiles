@@ -13,6 +13,13 @@ set -g PATH "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 # PATH tweaks (once; avoid running heavy stuff on every shell)
 # -----------------------------------------------------------------------------
 
+set -gx PNPM_HOME $HOME/.pnpm-store
+if not string match -q -- $PNPM_HOME $PATH
+  if test -d $HOME/.pnpm-store
+    fish_add_path -g $HOME/.pnpm-store
+  end
+end
+
 if test -d $HOME/.npm-packages
     fish_add_path -g $HOME/.npm-packages
 end
@@ -45,6 +52,9 @@ if test -d /mise/shims
 end
 fish_add_path -g $HOME/.local/bin
 fish_add_path -g $HOME/.scripts
+
+
+
 
 # -----------------------------------------------------------------------------
 # Interactive guard: nothing below runs for non-interactive
