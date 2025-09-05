@@ -19,7 +19,8 @@ local LeftRightHotkey = require("spoons/LeftRightHotkey")
 local shortcuts = {
     { key = "a", app = "Claude" },
     { key = "s", app = "Firefox" },
-    { key = "d", app = "Zed" },
+    { key = "d", app = "Sublime Text" },
+    -- { key = "d", app = "Zed" },
     { key = "e", app = "Docker Desktop" },
     { key = "f", app = "Ghostty" },
     { key = "g", app = "Microsoft Teams" },
