@@ -38,6 +38,9 @@ end
 if test -d /home/linuxbrew/.linuxbrew/bin
     fish_add_path -g /home/linuxbrew/.linuxbrew/bin
 end
+if test -d /opt/homebrew/sbin
+    fish_add_path -g /opt/homebrew/sbin
+end
 if test -d /opt/homebrew/bin
     fish_add_path -g /opt/homebrew/bin
 end
