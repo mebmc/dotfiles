@@ -18,3 +18,8 @@ function profile
     end
 end
 
+# alias: sso login
+alias sso='AWS_PROFILE=work-live aws sso login'
+
+# alias: start ssm session
+alias ssm='aws ssm start-session --target'
