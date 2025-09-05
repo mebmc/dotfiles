@@ -1,7 +1,14 @@
 {
-  "lastChangelogVersion": "0.74.0",
-  "defaultProvider": "openai-codex",
+  "quietStartup": true,
   "defaultModel": "gpt-5.5",
+  "defaultProvider": "openai-codex",
   "defaultThinkingLevel": "medium",
-  "enableInstallTelemetry": false
+  "enableInstallTelemetry": false,
+  "lastChangelogVersion": "0.74.0",
+  "sessionDir": "~/.pi/sessions",
+  "theme": "catppuccin-mocha",
+  "packages": [
+    "git:https://github.com/mebmc/pi-auto-jj",
+    "git:https://github.com/mebmc/pi-catppuccin"
+  ]
 }
