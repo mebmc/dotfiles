@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if command -v wrapped-terraform >/dev/null 2>&1; then
+  exec wrapped-terraform "$@"
+fi
+
+exec terraform "$@"
