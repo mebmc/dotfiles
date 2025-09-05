@@ -26,3 +26,4 @@ zig = "0.10.1"
 
 [settings]
 idiomatic_version_file_enable_tools = ["python"]
+experimental = true
