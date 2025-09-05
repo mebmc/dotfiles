@@ -1,6 +1,7 @@
 font-size = 16
 window-decoration = false
 window-save-state = always
+window-padding-x = 2
 confirm-close-surface = false
 clipboard-read = deny
 clipboard-write = allow
