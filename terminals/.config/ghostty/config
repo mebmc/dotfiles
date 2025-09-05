@@ -10,3 +10,10 @@ font-family = "FiraCode Nerd Font Mono Reg"
 minimum-contrast = 1.05
 mouse-hide-while-typing = true
 keybind = ctrl+v=paste_from_clipboard
+keybind = global:ctrl+backquote=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-size = 100%
+quick-terminal-screen = main
+quick-terminal-animation-duration = 0.1
+background-blur = true
+background-opacity = 0.85
