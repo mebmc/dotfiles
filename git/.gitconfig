@@ -13,6 +13,9 @@
 [includeIf "gitdir:~/.local/"]
     path = ~/.gitconfig_personal
 [alias]
+    d = diff
+    s = status
+    l = log --graph --all --date=format:'%Y-%m-%d %H:%M' --pretty=format:'%C(auto)%h %Cgreen%ad %C(blue)%ae %C(yellow)%d%Creset %s'
     co = checkout
     br = branch
     ci = commit -v
