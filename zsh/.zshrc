@@ -205,3 +205,8 @@ if [[ -f "$HOME/.motd" ]]; then
 fi
 
 #eval "$(starship init zsh)"
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/bmc/.lmstudio/bin"
+# End of LM Studio CLI section
+
