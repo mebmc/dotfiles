@@ -1,7 +1,7 @@
 format = '''$os$directory$all$character'''
 right_format = ''
 add_newline = true
-command_timeout = 250
+command_timeout = 350
 scan_timeout = 25
 
 # custom module for jj status
