@@ -18,21 +18,21 @@ local LeftRightHotkey = require("spoons/LeftRightHotkey")
 
 local shortcuts = {
     { key = "a", app = "Claude" },
-    { key = "s", app = "Firefox" },
-    { key = "d", app = "Sublime Text" },
+    { key = "s", app = "Sublime Text" },
+    { key = "d", app = "Chrome Beta" },
     -- { key = "d", app = "Zed" },
     { key = "e", app = "Docker Desktop" },
     { key = "f", app = "Ghostty" },
     { key = "g", app = "Microsoft Teams" },
     { key = "h", app = "Microsoft Outlook" },
     { key = "j", app = "Unity Hub" },
-    { key = "k", app = "Brave" },
+    { key = "k", app = "Chrome" },
     -- { key = "k", app = "Zen Browser" },
-    { key = "l", app = "Spotify" },
-    { key = ";", app = "Telegram" },
+    -- { key = "l", app = "Spotify" },
+    -- { key = ";", app = "Telegram" },
     { key = "x", app = "Calendar" },
-    { key = "p", app = "Google Chrome" },
-    { key = "z", app = "Discord" },
+    -- { key = "p", app = "Google Chrome" },
+    -- { key = "z", app = "Discord" },
 }
 
 for _, shortcut in ipairs(shortcuts) do
