@@ -17,7 +17,9 @@ fi
 
 echo "➡️ Fetching VPN profiles from Tunnelblick..."
 
-SELECTED_PROFILE=$(osascript -e "tell application \"/Applications/Tunnelblick.app\"" -e "get configurations" -e "end tell" | sed 's/configuration //g' | sed 's/, /\n/g' | fzf --prompt="Select VPN profile: " --height="10%" --query="$1" --select-1)
+# SELECTED_PROFILE=$(osascript -e "tell application \"/Applications/Tunnelblick.app\"" -e "get configurations" -e "end tell" | sed 's/configuration //g' | sed 's/, /\n/g' | fzf --prompt="Select VPN profile: " --height="10%" --query="$1" --select-1)
+
+SELECTED_PROFILE=$(ls "$HOME/Library/Application Support/Tunnelblick/Configurations" | sed 's/\.tblk$//' | fzf --prompt="Select VPN profile: " --height="10%" --query="$1" --select-1)
 
 if [[ -z "$SELECTED_PROFILE" ]]; then
     printf "👋 Canceled. No profile selected.\n"
