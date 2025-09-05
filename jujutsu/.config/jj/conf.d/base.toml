@@ -35,6 +35,7 @@ lr = ["log", "-r", "remote_bookmarks()"]
 lrm = ["log", "-r", "bookmarks() & ~(main | remote_bookmarks())"]
 lrr = ["log", "-r", "mine() & bookmarks() & ~remote_bookmarks()"]
 ls = ["log", "-r", "stash | children(stash)"]
+mark = ["bookmark", "create", "-r", "@-"]
 master = ["new", "-d", "master"]
 mv-stash = ["rebase", "-s", "stash", "-d", "master"]
 nm = ["new", "-d", "master"] # new master
@@ -49,6 +50,7 @@ sp = ["split", "-i"]
 sq = ["squash", "-i"]
 sr = ["diff", "-s", "-r"]
 stash = ["rebase", "-d", "stash", "-r"]
+step = ["rebase", "-r", "@", "-d"]
 sw = ["edit"]
 up = ["git", "fetch"]
 
@@ -73,6 +75,10 @@ private-commits = "description(glob:'claude(*):*') | description(glob:'wip:*') |
 
 [snapshot]
 max-new-file-size = "64MiB"
+
+[user]
+name = ""
+email = ""
 
 # [templates]
 # draft_commit_description = '''
@@ -140,6 +146,6 @@ concat(
   ),
   "\nJJ: === DIFF DETAILS (USE TO UNDERSTAND CHANGES) ===\n",
   "\nJJ: ignore-rest\n",
-  diff.git(),
+  diff.git(25),
 )
 '''
