@@ -82,9 +82,55 @@ if type -q zoxide
   zoxide init --cmd cd fish | source
 end
 
+if type -q atuin
+  atuin init fish --disable-up-arrow | source
+end
+
+
 set -g FZF_DEFAULT_COMMAND fd --type f --strip-cwd-prefix
 set -g FZF_DEFAULT_OPTS_FILE $HOME/.config/fzf
 
 set -g ANSIBLE_DIFF_ALWAYS true
 set -g ANSIBLE_FORCE_COLOR true
 set -g ANSIBLE_VAULT_PASSWORD_FILE "$HOME/.private/ansible_vault/default"
+
+set -g STARSHIP_LOG error
+
+# -----------------------------------------------------------------------------
+# 1password
+# -----------------------------------------------------------------------------
+
+function _set_1password_agent
+    if test -d "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/"
+        set -gx SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+    else if test -d "$HOME/.1password/"
+        set -gx SSH_AUTH_SOCK "$HOME/.1password/agent.sock"
+    else if test -d "/mnt/c/Windows/System32/OpenSSH/"
+        # TODO: Improve Windows WSL support
+        # alias ssh "/mnt/c/Windows/System32/OpenSSH/ssh.exe"
+        # alias ssh-add "/mnt/c/Windows/System32/OpenSSH/ssh-add.exe"
+        # else
+        #   echo "Failed to find 1password SSH"
+    end
+end
+
+function _load_op_plugins
+    if type -q op
+        if test ! -e "$OP_PLUGIN_ALIASES_SOURCED"
+            if test -f "$HOME/.config/op/plugins.sh"
+                source "$HOME/.config/op/plugins.sh"
+            end
+        end
+    end
+end
+
+if test -z "$SSH_CLIENT"
+    _set_1password_agent
+end
+_load_op_plugins
+
+
+
+# Added by OrbStack: command-line tools and integration
+# This won't be added again if you remove it.
+source ~/.orbstack/shell/init2.fish 2>/dev/null || :
