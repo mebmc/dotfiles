@@ -77,6 +77,9 @@ tasks:
   restow:k9s:
     cmd: stow --target=$HOME --restow k9s/
 
+  restow:kde:
+    cmd: stow --target=$HOME --restow kde/
+
   restow:linux:
     cmd: stow --target=$HOME --restow linux/
 
