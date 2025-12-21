@@ -90,7 +90,7 @@ LogOut=,,Log Out
 Reboot=,,Reboot
 Reboot Without Confirmation=,,Reboot Without Confirmation
 Shut Down=,,Shut Down
-_k_friendly_name=KWin
+_k_friendly_name=Session Management
 
 [kwin]
 Activate Window Demanding Attention=Meta+Ctrl+A,Meta+Ctrl+A,Activate Window Demanding Attention
