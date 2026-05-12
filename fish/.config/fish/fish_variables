@@ -1,4 +1,5 @@
 # This file contains fish universal variable definitions.
 # VERSION: 3.0
+SETUVAR DAGGER_NO_NAG:1
 SETUVAR __fish_initialized:4300
 SETUVAR fish_greeting:bob

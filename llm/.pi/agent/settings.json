@@ -1,5 +1,5 @@
 {
-  "quietStartup": true,
+  "quietStartup": false,
   "defaultModel": "gpt-5.5",
   "defaultProvider": "openai-codex",
   "defaultThinkingLevel": "medium",
@@ -8,7 +8,8 @@
   "sessionDir": "~/.pi/sessions",
   "theme": "catppuccin-mocha",
   "extensions": [
-    "extensions/default-tools.ts"
+    "extensions/default-tools.ts",
+    "extensions/test-extension.ts"
   ],
   "packages": [
     "git:https://github.com/mebmc/pi-auto-jj",

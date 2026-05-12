@@ -6,7 +6,7 @@
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
-    selected=$( (zoxide query --list --score | grep "$HOME";) | sed "s|$HOME|~|g" | awk '!x[$0]++' | fzf --scheme history --prompt='  Tmux window  ' --border=none --exit-0 | sed "s|~|$HOME|g" | awk '{ print $2 }')
+    selected=$( (zoxide query --list --score | grep "$HOME") | sed "s|$HOME|~|g" | awk '!x[$0]++' | fzf --scheme history --prompt='  Tmux window: ' --border=none --exit-0 | sed "s|~|$HOME|g" | awk '{ print $2 }')
 
 fi
 
@@ -15,7 +15,6 @@ if [[ -z $selected ]]; then
 fi
 
 tmux_running=$(pgrep tmux)
-
 
 if [[ -z $TMUX ]] && [[ -z $tmux_running ]]; then
     exit 0

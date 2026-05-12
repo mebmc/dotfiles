@@ -1,3 +1,3 @@
 function e --wraps=nvim --description 'alias e=nvim'
-  nvim $argv
+  NVIM_APPNAME="nvim" nvim $argv
 end

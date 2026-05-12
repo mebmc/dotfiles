@@ -1,34 +1,35 @@
-[env]
-NODE_ENV = "production"
-
 [tools]
 bun = "latest"
 claude-code = "2.1.81"
-codex = "0.130.0"
+codex = "latest"
 consul = "1.14.3"
-container-structure-test = "latest"
+dagger = "0.21.6"
 direnv = "latest"
 go = "1"
 helm = "3.15.2"
+herdr = "latest"
 java = "oracle-17"
 jj = "latest"
 julia = "latest"
+just = "latest"
 lua = "5.1"
-neovim = "latest"
+lua-language-server = "latest"
+neovim = "0.12.3"
 node = "24.7.0"
+"npm:pnpm" = "latest"
 opam = "2.1.5"
 opentofu = { version = "1.11.2", exe = "tofu" }
 pi = "0.74.0"
-pnpm = "8"
 python = "3.12"
 ruby = "2.7.6"
 ruff = "latest"
 rust = "1.80.1"
 starship = "latest"
+stylua = "latest"
 task = "latest"
 uv = "latest"
 zig = "0.10.1"
 
 [settings]
-idiomatic_version_file_enable_tools = ["python"]
+idiomatic_version_file_enable_tools = ["python", "node", "go", "ruby", "rust", "zig", "lua", "java"]
 experimental = true

@@ -19,7 +19,9 @@ hidden = true
 "A-x" = "normal_mode"     # Maps Alt-X to enter normal mode
 j = { k = "normal_mode" } # Maps `jk` to exit insert mode
 
-[keys.space]
-w = { w = ":write", q = [":write", ":quit"]}
+[keys.normal]
+- = "file_picker_in_current_directory"
 
-q = {q = ":quit", Q = ":quit!" }
+[keys.normal.space]
+w = { w = ":write", q = [":write", ":quit"]}
+q = {w = ":write", q = ":quit", Q = ":quit!" }

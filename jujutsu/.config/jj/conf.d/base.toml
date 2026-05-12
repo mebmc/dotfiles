@@ -22,10 +22,13 @@ blame = ["file", "annotate"]
 bm = ["bookmark"]
 bmm = ["bookmark", "move", "master", "--to"]
 d = ["diff"]
+da = ["diff", "--context", "1000000000000000"]
+dar = ["diff", "--context", "1000000000000000", "-r"]
 dr = ["diff", "-r"]
 fix-origin = ["bookmark", "move", "master", "--to", "master@origin"] # fix origin
 fo = ["bookmark", "move", "master", "--to", "master@origin"] # fix origin
-fs = ["file"]
+f = ["file", "show"]
+fr = ["file", "show", "-r"]
 # l = ["log", "-r", "(@ | ancestors(remote_bookmarks().., 5) | trunk()) ~descendants(present(stash))"]
 l = ["log", "-r", "ancestors(trunk()..@, 5) | (@..trunk() & ancestors(trunk(), 3)) | @:: | fork_point(trunk() | @)"]
 la = ["log", "-r", "(@ | ancestors(bookmarks().., 5) | ancestors(trunk(), 5)) ~descendants(present(stash))"]
@@ -45,6 +48,7 @@ master = ["new", "-d", "master"]
 mv-stash = ["rebase", "-s", "stash", "-d", "master"]
 nm = ["new", "-d", "master"] # new master
 ns = ["new", "-d", "stash"] # new stash
+origin-track = ["bookmark", "track", "--remote=origin"]
 pu = ["git", "push"]
 pull = ["git", "pull"]
 push = ["git", "push", "--allow-new"]
@@ -57,9 +61,9 @@ sr = ["diff", "-s", "-r"]
 stash = ["rebase", "-d", "stash", "-r"]
 step = ["rebase", "-r", "@", "-d"]
 sw = ["edit"]
-up = ["git", "fetch"]
 track = ["bookmark", "track"]
 untrack = ["bookmark", "untrack"]
+up = ["git", "fetch"]
 
 [lazyjj.keybinds.log_tab]
 

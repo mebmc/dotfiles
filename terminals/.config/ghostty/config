@@ -1,4 +1,4 @@
-font-size = 16
+font-size = 18
 window-decoration = false
 window-save-state = always
 window-padding-x = 2
@@ -18,3 +18,6 @@ quick-terminal-screen = main
 quick-terminal-animation-duration = 0.1
 background-blur = true
 background-opacity = 0.85
+
+config-file = ?config-macos
+config-file = ?config-linux

@@ -1,0 +1,3 @@
+#!/bin/bash
+
+docker run --rm -ti --network host -v $PWD/temp/sec:/work parrotsec/security $*

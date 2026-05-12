@@ -1,4 +1,4 @@
-format = '''$os$directory$all$character'''
+format = '''$os$shell$directory$all$character'''
 right_format = ''
 add_newline = true
 command_timeout = 350
@@ -156,6 +156,7 @@ symbol = " "
 
 [os]
 disabled = false
+style = "white"
 
 [os.symbols]
 Alpaquita = " "
@@ -233,6 +234,16 @@ symbol = "󱘗 "
 
 [scala]
 symbol = " "
+
+[shell]
+disabled = false
+format = '[$indicator]($style)'
+style = "yellow"
+bash_indicator = ' '
+fish_indicator = '󰈺 '
+zsh_indicator = '󰰶 '
+nu_indicator = '󰟆 '
+powershell_indicator = ' '
 
 [swift]
 symbol = " "

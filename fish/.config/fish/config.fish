@@ -90,15 +90,6 @@ if type -q atuin
 end
 
 
-set -g FZF_DEFAULT_COMMAND fd --type f --strip-cwd-prefix
-set -g FZF_DEFAULT_OPTS_FILE $HOME/.config/fzf
-
-set -g ANSIBLE_DIFF_ALWAYS true
-set -g ANSIBLE_FORCE_COLOR true
-set -g ANSIBLE_VAULT_PASSWORD_FILE "$HOME/.private/ansible_vault/default"
-
-set -g STARSHIP_LOG error
-
 # -----------------------------------------------------------------------------
 # 1password
 # -----------------------------------------------------------------------------
@@ -141,3 +132,9 @@ source ~/.orbstack/shell/init2.fish 2>/dev/null || :
 # Added by LM Studio CLI (lms)
 set -gx PATH $PATH /Users/bmc/.lmstudio/bin
 # End of LM Studio CLI section
+
+# -----------------------------------------------------------------------------
+# mise
+# -----------------------------------------------------------------------------
+
+mise activate fish | source
