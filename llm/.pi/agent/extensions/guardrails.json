@@ -1,0 +1,175 @@
+{
+  "applyBuiltinDefaults": true,
+  "version": "0.9.0-20260327",
+  "onboarding": {
+    "completed": true,
+    "completedAt": "2026-05-12T18:29:06.980Z",
+    "version": "0.9.0-20260327"
+  },
+  "enabled": true,
+  "features": {
+    "policies": true,
+    "permissionGate": true,
+    "pathAccess": true
+  },
+  "pathAccess": {
+    "mode": "block",
+    "allowedPaths": []
+  },
+  "policies": {
+    "rules": [
+      {
+        "id": "secret-files",
+        "description": "Files containing secrets",
+        "patterns": [
+          {
+            "pattern": ".env"
+          },
+          {
+            "pattern": ".env.local"
+          },
+          {
+            "pattern": ".env.production"
+          },
+          {
+            "pattern": ".env.prod"
+          },
+          {
+            "pattern": ".dev.vars"
+          }
+        ],
+        "allowedPatterns": [
+          {
+            "pattern": ".env.example"
+          },
+          {
+            "pattern": ".env.sample"
+          },
+          {
+            "pattern": ".env.test"
+          },
+          {
+            "pattern": "*.example.env"
+          },
+          {
+            "pattern": "*.sample.env"
+          },
+          {
+            "pattern": "*.test.env"
+          }
+        ],
+        "protection": "noAccess",
+        "onlyIfExists": true
+      }
+    ]
+  },
+  "permissionGate": {
+    "patterns": [
+      {
+        "pattern": "",
+        "description": "everything"
+      },
+      {
+        "pattern": "date",
+        "description": "get the date"
+      },
+      {
+        "pattern": "rm -rf",
+        "description": "recursive force delete"
+      },
+      {
+        "pattern": "sudo",
+        "description": "superuser command"
+      }
+    ],
+    "customPatterns": [],
+    "requireConfirmation": true,
+    "allowedPatterns": [
+      {
+        "pattern": "grep",
+        "description": "Run grep"
+      },
+      {
+        "pattern": "diff",
+        "description": "View diff"
+      },
+      {
+        "pattern": "jj status",
+        "description": "View jj status"
+      },
+      {
+        "pattern": "jj diff",
+        "description": "View jj diff"
+      },
+      {
+        "pattern": "jj log",
+        "description": "View jj log"
+      },
+      {
+        "pattern": "jj describe",
+        "description": "Set jj message"
+      }
+    ],
+    "autoDenyPatterns": [
+      {
+        "pattern": "",
+        "description": "look at processes"
+      },
+      {
+        "pattern": "brew",
+        "description": "Homebrew package manager"
+      },
+      {
+        "pattern": "git push",
+        "description": "Git push"
+      },
+      {
+        "pattern": "npm publish",
+        "description": "NPM package publishing"
+      },
+      {
+        "pattern": "yarn publish",
+        "description": "Yarn package publishing"
+      },
+      {
+        "pattern": "pnpm publish",
+        "description": "PNPM package publishing"
+      },
+      {
+        "pattern": "aws",
+        "description": "aws cli"
+      },
+      {
+        "pattern": "kubectl",
+        "description": "kubectl"
+      },
+      {
+        "pattern": "docker",
+        "description": "docker"
+      },
+      {
+        "pattern": "terrafrom",
+        "description": "terraform"
+      },
+      {
+        "pattern": "opentofu",
+        "description": "opentofu"
+      },
+      {
+        "pattern": "wtf",
+        "description": "wtf"
+      },
+      {
+        "pattern": "wot",
+        "description": "wot"
+      },
+      {
+        "pattern": "gcloud",
+        "description": "gcloud"
+      }
+    ],
+    "explainCommands": false,
+    "explainModel": null,
+    "explainTimeout": 5000
+  }
+}

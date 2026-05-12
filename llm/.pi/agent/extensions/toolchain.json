@@ -1,0 +1,14 @@
+{
+  "features": {
+    "enforcePackageManager": "block",
+    "rewritePython": "block",
+    "gitRebaseEditor": "disabled"
+  },
+  "packageManager": {
+    "selected": "pnpm"
+  },
+  "bash": {
+    "sourceMode": "override-bash"
+  },
+  "version": "0.5.2-20260331"
+}

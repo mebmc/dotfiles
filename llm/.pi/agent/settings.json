@@ -12,6 +12,8 @@
   ],
   "packages": [
     "git:https://github.com/mebmc/pi-auto-jj",
-    "git:https://github.com/mebmc/pi-catppuccin"
+    "git:https://github.com/mebmc/pi-catppuccin",
+    "git:https://github.com/mebmc/pi-guardrails",
+    "git:https://github.com/mebmc/pi-toolchain"
   ]
 }
