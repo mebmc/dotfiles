@@ -7,6 +7,9 @@
   "lastChangelogVersion": "0.74.0",
   "sessionDir": "~/.pi/sessions",
   "theme": "catppuccin-mocha",
+  "extensions": [
+    "extensions/default-tools.ts"
+  ],
   "packages": [
     "git:https://github.com/mebmc/pi-auto-jj",
     "git:https://github.com/mebmc/pi-catppuccin"
