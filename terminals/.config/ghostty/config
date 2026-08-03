@@ -1,4 +1,4 @@
-font-size = 18
+font-size = 20
 window-decoration = false
 window-save-state = always
 window-padding-x = 2
@@ -17,7 +17,12 @@ quick-terminal-size = 100%
 quick-terminal-screen = main
 quick-terminal-animation-duration = 0.1
 background-blur = true
-background-opacity = 0.85
+background-opacity = 1.00
+background-image = "~/.terminal.jpg"
+background-image-opacity = 0.10
+background-image-position = center
+background-image-fit = cover
+background-image-repeat = false
 
 config-file = ?config-macos
 config-file = ?config-linux
