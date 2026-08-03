@@ -2,62 +2,42 @@
 # Fish config
 # -----------------------------------------------------------------------------
 
-set -g PATH "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-
 # /mnt/c/Windows/System32/OpenSSH
 # $HOME/.ghcup/bin
 # /usr/share/bcc/tools
 
-
 # -----------------------------------------------------------------------------
-# PATH tweaks (once; avoid running heavy stuff on every shell)
+# PATH tweaks
+#
+# Don't reset PATH: it would drop entries inherited from the parent process
+# and /etc/paths.d. Don't use `--move` either: nested shells inherit an
+# already-ordered PATH, and moving these ahead of mise's tool paths breaks
+# `mise activate` (it won't re-prepend paths it thinks it already added).
+# fish_add_path skips directories that don't exist. First entry wins.
 # -----------------------------------------------------------------------------
 
 set -gx PNPM_HOME $HOME/.pnpm-store
-if not string match -q -- $PNPM_HOME $PATH
-  if test -d $HOME/.pnpm-store
-    fish_add_path -g $HOME/.pnpm-store
-  end
-end
 
-if test -d $HOME/.npm-packages
-    fish_add_path -g $HOME/.npm-packages
-end
-if test -d $HOME/.cargo/bin
-    fish_add_path -g $HOME/.cargo/bin
-end
-if test -d $HOME/go/bin
-    fish_add_path -g $HOME/go/bin
-end
-if test -d $HOME/.nix-profile/bin
-    fish_add_path -g $HOME/.nix-profile/bin
-end
-if test -d /home/linuxbrew/.linuxbrew/sbin
-    fish_add_path -g /home/linuxbrew/.linuxbrew/sbin
-end
-if test -d /home/linuxbrew/.linuxbrew/bin
-    fish_add_path -g /home/linuxbrew/.linuxbrew/bin
-end
-if test -d /opt/homebrew/sbin
-    fish_add_path -g /opt/homebrew/sbin
-end
-if test -d /opt/homebrew/bin
-    fish_add_path -g /opt/homebrew/bin
-end
-if test -d /opt/homebrew/opt/coreutils/libexec/gnubin
-    fish_add_path -g /opt/homebrew/opt/coreutils/libexec/gnubin
-end
-if test -d $HOME/.local/share/mise/shims
-    fish_add_path -g $HOME/.local/share/mise/shims
-end
-if test -d /mise/shims
-    fish_add_path -g /mise/shims
-end
-fish_add_path -g $HOME/.local/bin
-fish_add_path -g $HOME/.scripts
+fish_add_path --global \
+    $HOME/.scripts \
+    $HOME/.local/bin \
+    $HOME/.local/share/mise/shims \
+    /mise/shims \
+    $HOME/.docker/bin \
+    /opt/homebrew/opt/coreutils/libexec/gnubin \
+    /opt/homebrew/bin \
+    /opt/homebrew/sbin \
+    /home/linuxbrew/.linuxbrew/bin \
+    /home/linuxbrew/.linuxbrew/sbin \
+    $HOME/.nix-profile/bin \
+    $HOME/go/bin \
+    $HOME/.cargo/bin \
+    $HOME/.npm-packages \
+    $PNPM_HOME
 
-
-
+# Docker Desktop and LM Studio CLI (their installers may re-add PATH lines to
+# this file; they're handled here, so remove any duplicates they add)
+fish_add_path --path --append $HOME/.docker/bin $HOME/.lmstudio/bin
 
 # -----------------------------------------------------------------------------
 # Interactive guard: nothing below runs for non-interactive
@@ -70,7 +50,7 @@ status is-interactive; or exit
 # -----------------------------------------------------------------------------
 
 function starship_transient_prompt_func
-  starship module character
+    starship module character
 end
 starship init fish | source
 enable_transience
@@ -78,17 +58,16 @@ enable_transience
 set -g fish_greeting
 
 if type -q direnv
-  direnv hook fish | source
+    direnv hook fish | source
 end
 
 if type -q zoxide
-  zoxide init --cmd cd fish | source
+    zoxide init --cmd cd fish | source
 end
 
 if type -q atuin
-  atuin init fish --disable-up-arrow | source
+    atuin init fish --disable-up-arrow | source
 end
-
 
 # -----------------------------------------------------------------------------
 # 1password
@@ -99,7 +78,7 @@ function _set_1password_agent
         set -gx SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
     else if test -d "$HOME/.1password/"
         set -gx SSH_AUTH_SOCK "$HOME/.1password/agent.sock"
-    else if test -d "/mnt/c/Windows/System32/OpenSSH/"
+    else if test -d /mnt/c/Windows/System32/OpenSSH/
         # TODO: Improve Windows WSL support
         # alias ssh "/mnt/c/Windows/System32/OpenSSH/ssh.exe"
         # alias ssh-add "/mnt/c/Windows/System32/OpenSSH/ssh-add.exe"
@@ -123,18 +102,16 @@ if test -z "$SSH_CLIENT"
 end
 _load_op_plugins
 
-
-
 # Added by OrbStack: command-line tools and integration
 # This won't be added again if you remove it.
 source ~/.orbstack/shell/init2.fish 2>/dev/null || :
-
-# Added by LM Studio CLI (lms)
-set -gx PATH $PATH /Users/bmc/.lmstudio/bin
-# End of LM Studio CLI section
 
 # -----------------------------------------------------------------------------
 # mise
 # -----------------------------------------------------------------------------
 
+# Clear the PATH snapshot inherited from a parent shell. mise treats anything
+# not in it as added after activation and keeps it ahead of its tools, which
+# would put Homebrew, gnubin, etc. in front of mise-managed node, python, ...
+set -e __MISE_ORIG_PATH
 mise activate fish | source
