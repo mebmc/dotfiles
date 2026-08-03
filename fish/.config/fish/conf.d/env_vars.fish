@@ -4,7 +4,7 @@ set -gx XDG_DATA_HOME $HOME/.local/share
 #set -gx NODE_ENV dev
 
 set -gx DAGGER_NO_NAG 1
-set -gx DO_NOT_TRACK 1
+set -gx DO_NOT_TRACK 0
 
 set -gx FZF_DEFAULT_COMMAND fd --type f --strip-cwd-prefix
 set -gx FZF_DEFAULT_OPTS_FILE $HOME/.config/fzf
