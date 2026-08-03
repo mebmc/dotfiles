@@ -1,9 +1,15 @@
 [ui]
 default-command = "l"
 editor = "nvim"
-ui.diff-formatter = "git"
 pager = ["delta", "--diff-so-fancy"]
 diff-editor = ":builtin"
+diff-formatter = ["difft", "--color=always", "--display=side-by-side-show-both", "--width=$width", "$left", "$right"]
+merge-editor = "meld"
+
+[colors]
+"diff removed token" = { bg = "#4b1818", underline = false }
+"diff added token"   = { bg = "#1e3d1e", underline = false }
+"diff context"       = { dim = true }
 
 [merge-tools.diffconflicts]
 program = "nvim"
@@ -14,7 +20,34 @@ merge-tool-edits-conflict-markers = true
 program = "delta"
 edit-args = ["$left", "$right"]
 
+[revset-aliases]
+'around(n)' = 'ancestors(trunk()..@, n) | (@..trunk() & ancestors(trunk(), n)) | @:: | fork_point(trunk() | @)'
+'branch_view(heads)' = '(@ | ancestors(trunk()..(heads | @), 6) | ancestors(trunk(), 5)) ~ stashed'
+'pinned' = 'present(main) | present(master) | present(stash)'
+'stashed' = 'present(stash)::'
+
 [aliases]
+lo = ["log", "-G", "-T", "builtin_log_oneline"]
+
+l   = ["log", "-r", "around(15)"]
+ll  = ["log", "-r", "around(30)"]
+lll  = ["log", "-r", "around(45)"]
+llll  = ["log", "-r", "around(60)"]
+la  = ["log", "-r", "branch_view(bookmarks())"]
+lar = ["log", "-r", "branch_view(bookmarks() | remote_bookmarks())"]
+laa = ["log", "-r", "all()"]
+li  = ["log", "-r", "(@ | ancestors(mutable(), 2) | trunk()) ~ stashed"]
+ls  = ["log", "-r", "stashed"]
+lv  = ["log", "-r", "@ | ancestors(trunk()..(visible_heads() & mine()), 2) | trunk()"]
+
+lb  = ["lo", "-r", "bookmarks()"]
+lbb = ["lo", "-r", "bookmarks() ~ remote_bookmarks() ~ pinned"]
+lr  = ["lo", "-r", "remote_bookmarks()"]
+lrr = ["lo", "-r", "remote_bookmarks() ~ bookmarks() ~ pinned"]
+lt  = ["lo", "-r", "tracked_remote_bookmarks()"]
+lu  = ["lo", "-r", "untracked_remote_bookmarks()"]
+
+
 ab = ["abandon"]
 adv = ["bookmark", "move", "--to", "@-"]
 auto = ["utils", ""]
@@ -29,20 +62,6 @@ fix-origin = ["bookmark", "move", "master", "--to", "master@origin"] # fix origi
 fo = ["bookmark", "move", "master", "--to", "master@origin"] # fix origin
 f = ["file", "show"]
 fr = ["file", "show", "-r"]
-# l = ["log", "-r", "(@ | ancestors(remote_bookmarks().., 5) | trunk()) ~descendants(present(stash))"]
-l = ["log", "-r", "ancestors(trunk()..@, 5) | (@..trunk() & ancestors(trunk(), 3)) | @:: | fork_point(trunk() | @)"]
-la = ["log", "-r", "(@ | ancestors(bookmarks().., 5) | ancestors(trunk(), 5)) ~descendants(present(stash))"]
-laa = ["log", "-r", "all()"]
-lb = ["log", "-G", "-T", "builtin_log_oneline", "-r", "bookmarks()"]
-lbb = ["log", "-G", "-T", "builtin_log_oneline", "-r", "bookmarks() & ~(present(master) | present(main) | present(stash) | remote_bookmarks())"]
-li = ["log", "-r", "(present(@) | ancestors(immutable_heads().., 2) | present(trunk())) ~descendants(present(stash))"]
-ll = ["log", "-r", "ancestors(trunk()..@, 25) | (@..trunk() & ancestors(trunk(), 25)) | @:: | fork_point(trunk() | @)"]
-lr = ["log", "-G", "-T", "builtin_log_oneline", "-r", "remote_bookmarks()"]
-lrr = ["log", "-G", "-T", "builtin_log_oneline", "-r", "remote_bookmarks() & ~(present(master) | present(main) | present(stash) | bookmarks())"]
-ls = ["log", "-r", "stash | children(stash)"]
-lt = ["log", "-G", "-T", "builtin_log_oneline", "-r", "tracked_remote_bookmarks()"]
-lu = ["log", "-G", "-T", "builtin_log_oneline", "-r", "untracked_remote_bookmarks()"]
-lv = ["log", "-r", "@ | ancestors(trunk()..(visible_heads() & mine()), 2) | trunk()"]
 mark = ["bookmark", "create", "-r", "@-"]
 master = ["new", "-d", "master"]
 mv-stash = ["rebase", "-s", "stash", "-d", "master"]
